@@ -1,0 +1,182 @@
+[
+  {
+    "document_id": "hdfc-mid-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "hdfc-mid-cap-fund-direct-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "hdfc-small-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "hdfc-small-cap-fund-direct-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "hdfc-large-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "hdfc-large-cap-fund-direct-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "hdfc-silver-etf-fof-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "hdfc-silver-etf-fof-direct-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "hdfc-multi-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "hdfc-multi-cap-fund-direct-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "icici-prudential-small-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "icici-prudential-small-cap-fund-direct-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "icici-prudential-large-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-large-cap-fund-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "icici-prudential-large-cap-fund-direct-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "icici-prudential-silver-etf-fof-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-silver-etf-fof-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "icici-prudential-silver-etf-fof-direct-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "icici-prudential-mid-cap-direct-plan-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-mid-cap-direct-plan-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "icici-prudential-mid-cap-direct-plan-growth.json",
+    "gap": null
+  },
+  {
+    "document_id": "icici-prudential-flexi-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-flexi-cap-fund-direct-growth",
+    "section_names": [
+      "fees",
+      "risk",
+      "benchmark",
+      "tax",
+      "objective",
+      "managers",
+      "aum_nav",
+      "holdings",
+      "contacts"
+    ],
+    "path": "icici-prudential-flexi-cap-fund-direct-growth.json",
+    "gap": null
+  }
+]

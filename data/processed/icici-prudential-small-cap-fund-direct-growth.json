@@ -1,0 +1,50 @@
+{
+  "document_id": "icici-prudential-small-cap-fund-direct-growth",
+  "kind": "scheme",
+  "scheme_id": "icici-prudential-small-cap-fund-direct-growth",
+  "scheme_name": "ICICI Prudential Small Cap Fund Direct Growth",
+  "amc": "ICICI Prudential",
+  "purpose": null,
+  "source_url": "https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth",
+  "source_type": "groww_page",
+  "fetched_at": "2026-12-10T09:44:28Z",
+  "sections": [
+    {
+      "name": "fees",
+      "content": "Expense ratio: 0.70% (Exclusive of GST & statutory charges). Min. for SIP: \u20b9100. Min. for 1st investment: \u20b95,000. Min. for 2nd investment: \u20b91,000. Minimum lumpsum investment: \u20b95,000. Exit load: Exit load of 1% if redeemed upto 1 year. Stamp duty on investment: 0.005% (from July 1st, 2020)."
+    },
+    {
+      "name": "risk",
+      "content": "Riskometer: Very High."
+    },
+    {
+      "name": "benchmark",
+      "content": "Benchmark: NIFTY Smallcap 250 Total Return Index."
+    },
+    {
+      "name": "tax",
+      "content": "Tax implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%."
+    },
+    {
+      "name": "objective",
+      "content": "Investment objective: The scheme seeks to generate capital appreciation by predominantly investing in equity and equity related securities of small cap stocks."
+    },
+    {
+      "name": "managers",
+      "content": "Fund managers: Rajat Chandak, Aatur Shah, Gaurav Jain, Sakshat Goel."
+    },
+    {
+      "name": "aum_nav",
+      "content": "NAV: \u20b9101.55 (as of 09 Dec '26). Fund size (AUM): \u20b99,740.99 Cr."
+    },
+    {
+      "name": "holdings",
+      "content": "Holdings: Shadowfax Technologies Ltd. 3.96%; SEDEMAC Mechatronics Ltd. 2.76%; Pricol Ltd 2.48%; Repo 2.43%; R R Kabel Ltd. 2.23%; LIC Housing Finance Ltd 2.16%; Minda Corporation Ltd 2.04%; Travel Food Services Ltd. 1.96%."
+    },
+    {
+      "name": "contacts",
+      "content": "Registrar & Transfer Agent: Cams. RTA email: enq_h@camsonline.com. AMC contact: One BKC , A Wing ,13th Floor, Bandra Kurla Complex, Mumbai 400051."
+    }
+  ],
+  "gap": null
+}

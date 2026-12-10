@@ -1,0 +1,42 @@
+paths:
+  raw: data/raw
+  processed: data/processed
+  structured: data/structured
+  vectorstore: data/vectorstore
+
+chunk:
+  # Groww scheme pages are ~155–213 words across 9 sections; chunks are atomic facts (task 1.4).
+  # No padding. embed_text over soft_max_tokens words fails the chunk job.
+  # all-MiniLM-L6-v2 truncates near 256 word pieces, so stay under 180 words.
+  min_tokens: 1
+  max_tokens: 180
+  soft_max_tokens: 180
+  overlap_tokens: 0
+
+top_k: 4
+strict_structured_only: false
+
+llm:
+  # Groq-hosted model. Limits (free tier): 30 RPM, 1K RPD, 8K TPM, 200K TPD.
+  # Prefer structured/extractive paths; LLM only for classify fallback + chunk answers.
+  model: openai/gpt-oss-120b
+  base_url: https://api.groq.com/openai/v1
+  # Keep completions small so typical calls stay well under TPM/TPD headroom.
+  max_tokens_answer: 96
+  max_tokens_classify: 8
+  # gpt-oss reasoning tokens count against the budget — keep low.
+  reasoning_effort: low
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+
+# groww.in is limited in code to the ten scheme URLs (factual answers).
+# amfiindia.com / sebi.gov.in / camsonline.com: refusal / education citations only (not fetched).
+# hdfcfund.com / icicipruamc.com: performance redirects only (not fetch targets).
+citation_allowlist:
+  - groww.in
+  - amfiindia.com
+  - sebi.gov.in
+  - camsonline.com
+  - hdfcfund.com
+  - icicipruamc.com

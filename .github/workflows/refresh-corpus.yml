@@ -1,0 +1,68 @@
+# Daily Groww corpus refresh at 11:00 AM IST (05:30 UTC).
+# Automates the existing ingestion pipeline only — no new scrape path.
+
+name: Refresh corpus
+
+on:
+  schedule:
+    # 11:00 AM IST = 05:30 UTC
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-corpus
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: playwright install --with-deps chromium
+
+      - name: Refresh Groww corpus
+        # Fail the job on the first non-zero exit (no partial silent success).
+        run: |
+          set -euo pipefail
+          python -m src.ingestion.build_registry
+          python -m src.ingestion.fetch
+          python -m src.ingestion.parse
+          python -m src.ingestion.extract_facts
+          python -m src.ingestion.chunk
+          python -m src.ingestion.embed_index
+
+      - name: Commit refreshed snapshot artifacts
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Tracked snapshot outputs only. raw/ and vectorstore/ stay gitignored.
+          git add data/structured data/processed
+
+          if git diff --staged --quiet; then
+            echo "No corpus artifact changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore: refresh Groww corpus snapshot"
+          git push

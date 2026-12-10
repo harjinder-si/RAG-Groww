@@ -1,0 +1,122 @@
+[
+  {
+    "document_id": "hdfc-large-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:43:49Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "hdfc-mid-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:43:23Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "hdfc-multi-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:44:15Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "hdfc-silver-etf-fof-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:44:01Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "hdfc-small-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:43:35Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "icici-prudential-flexi-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-flexi-cap-fund-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:45:17Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "icici-prudential-large-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-large-cap-fund-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:44:41Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "icici-prudential-mid-cap-direct-plan-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-mid-cap-direct-plan-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:45:05Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "icici-prudential-silver-etf-fof-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-silver-etf-fof-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:44:54Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  },
+  {
+    "document_id": "icici-prudential-small-cap-fund-direct-growth",
+    "kind": "scheme",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth",
+    "source_type": "groww_page",
+    "fetched_at": "2026-12-10T09:44:28Z",
+    "last_updated": "2026-12-10",
+    "chunk_count": 17,
+    "missing_fields": [
+      "lock_in"
+    ]
+  }
+]

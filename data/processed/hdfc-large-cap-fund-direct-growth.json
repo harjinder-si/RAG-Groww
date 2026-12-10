@@ -1,0 +1,50 @@
+{
+  "document_id": "hdfc-large-cap-fund-direct-growth",
+  "kind": "scheme",
+  "scheme_id": "hdfc-large-cap-fund-direct-growth",
+  "scheme_name": "HDFC Large Cap Fund Direct Growth",
+  "amc": "HDFC",
+  "purpose": null,
+  "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+  "source_type": "groww_page",
+  "fetched_at": "2026-12-10T09:43:49Z",
+  "sections": [
+    {
+      "name": "fees",
+      "content": "Expense ratio: 0.81% (Exclusive of GST & statutory charges). Min. for SIP: \u20b9100. Min. for 1st investment: \u20b9100. Min. for 2nd investment: \u20b9100. Minimum lumpsum investment: \u20b9100. Exit load: Exit load of 1% if redeemed within 1 year. Stamp duty on investment: 0.005% (from July 1st, 2020)."
+    },
+    {
+      "name": "risk",
+      "content": "Riskometer: Very High."
+    },
+    {
+      "name": "benchmark",
+      "content": "Benchmark: NIFTY 100 Total Return Index."
+    },
+    {
+      "name": "tax",
+      "content": "Tax implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%."
+    },
+    {
+      "name": "objective",
+      "content": "Investment objective: The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies."
+    },
+    {
+      "name": "managers",
+      "content": "Fund managers: Rahul Baijal, Bhagyesh Kagalkar, Gopal Agrawal."
+    },
+    {
+      "name": "aum_nav",
+      "content": "NAV: \u20b91,294.67 (as of 09 Dec '26). Fund size (AUM): \u20b941,863.23 Cr."
+    },
+    {
+      "name": "holdings",
+      "content": "Holdings: ICICI Bank Ltd 10.36%; HDFC Bank Ltd 8.09%; Bharti Airtel Ltd 7.04%; Kotak Mahindra Bank Ltd 6.64%; Titan Company Ltd 4.64%; Torrent Pharmaceuticals Ltd 3.93%; Axis Bank Ltd 3.56%; Reliance Industries Ltd 3.32%."
+    },
+    {
+      "name": "contacts",
+      "content": "Registrar & Transfer Agent: Cams. RTA email: enq_h@camsonline.com. AMC contact: Phone 022 \u2013 66316333; E-mail shareholders.relations@hdfcfund.com; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020."
+    }
+  ],
+  "gap": null
+}

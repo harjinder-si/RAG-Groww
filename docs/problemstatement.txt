@@ -1,0 +1,107 @@
+Problem Statement: Mutual Fund FAQ Assistant (Facts-Only Q&A)
+
+Overview
+The objective of this project is to build a facts-only Retrieval-Augmented Generation (RAG) FAQ assistant for mutual fund schemes, using Groww’s public scheme pages as the primary data source. The assistant will answer objective, verifiable queries related to 10 selected schemes across HDFC Mutual Fund and ICICI Prudential Mutual Fund by retrieving information directly from indexed Groww URLs, which aggregate data from official AMC, AMFI, and SEBI disclosures.
+
+The system must strictly avoid providing investment advice, opinions, or recommendations. Every response must include a single, clear source link and adhere to defined constraints around clarity, accuracy, and compliance.
+
+Objective
+Design and implement a lightweight RAG-based assistant that:
+- Answers factual queries about selected mutual fund schemes
+- Uses a curated corpus of 10 indexed Groww scheme pages
+- Provides concise, source-backed responses
+
+Target Users
+- Retail investors checking factual details of mutual fund schemes
+- Customer support and content teams handling repetitive mutual fund queries
+
+Scope of Work
+
+1. Corpus Definition
+Selected AMCs: HDFC Mutual Fund and ICICI Prudential Mutual Fund (5 schemes each)
+
+Indexed Source URLs (10 Schemes):
+HDFC Mutual Fund:
+- https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth (Mid Cap)
+- https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth (Small Cap)
+- https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth (Large Cap)
+- https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth (Commodities / Silver ETF FoF)
+- https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth (Multi Cap)
+
+ICICI Prudential Mutual Fund:
+- https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth (Small Cap)
+- https://groww.in/mutual-funds/icici-prudential-large-cap-fund-direct-growth (Large Cap)
+- https://groww.in/mutual-funds/icici-prudential-silver-etf-fof-direct-growth (Commodities / Silver ETF FoF)
+- https://groww.in/mutual-funds/icici-prudential-mid-cap-direct-plan-growth (Mid Cap)
+- https://groww.in/mutual-funds/icici-prudential-flexi-cap-fund-direct-growth (Flexi Cap)
+
+2. FAQ Assistant Requirements
+The assistant must:
+- Answer facts-only queries covered in the corpus, such as:
+  - Expense ratio of a scheme
+  - Exit load details, stamp duty, and capital gains tax rules
+  - Minimum SIP and lumpsum (1st and 2nd) investment amounts
+  - Riskometer classification
+  - Benchmark index and investment objective
+  - Fund manager details, scheme AUM, NAV, and portfolio holdings
+  - Registrar & Transfer Agent (RTA) and AMC contact details (e.g., CAMS)
+- Ensure:
+  - Each response is limited to a maximum of 3 sentences
+  - Each response includes exactly one citation link (the corresponding Groww scheme URL)
+  - Each response includes a footer: “Last updated from sources: <date>”
+
+3. Refusal & Out-of-Scope Handling
+The assistant must refuse non-factual, advisory, or out-of-corpus queries, such as:
+- “Should I invest in this fund?” or “Which fund is better between HDFC and ICICI?” (Advisory / Subjective comparison)
+- “What is the ELSS lock-in period?” or “How do I download my capital gains statement?” (Out-of-scope / Not present in the 10 indexed scheme pages)
+- Refusal responses should:
+  - Be polite and clearly worded
+  - Reinforce the facts-only and corpus-scope limitations
+  - Provide a relevant official link (e.g., AMFI, SEBI, or CAMS resource)
+
+4. User Interface (Minimal)
+The solution should include a simple interface with:
+- A welcome message
+- Three example questions
+- A visible disclaimer: “Facts-only. No investment advice.”
+
+Constraints
+
+Data and Sources
+- Retrieve answers strictly from the 10 indexed Groww scheme URLs.
+- Do not pull data from external blogs, forums, or unindexed web pages.
+
+Privacy and Security
+- Do not collect, store, or process:
+  - PAN or Aadhaar numbers
+  - Account numbers
+  - OTPs
+  - Email addresses or phone numbers
+
+Content Restrictions
+- No investment advice or recommendations
+- No subjective performance comparisons or return projections
+- For performance-related queries, direct users to the official AMC portal (https://www.hdfcfund.com or https://www.icicipruamc.com) or the scheme's Groww page without making recommendations.
+
+Transparency
+- Responses must be short, factual, and verifiable
+- Every answer must include a single source link and last updated date
+
+Expected Deliverables
+- README Document:
+  - Setup instructions
+  - Selected AMCs and 10 schemes
+  - Architecture overview (RAG approach)
+  - Known limitations (e.g., static snapshot dependency, single-citation rule for multi-scheme queries, and exclusion of ELSS/statement download guides)
+- Disclaimer Snippet:
+  - “Facts-only. No investment advice.”
+
+Success Criteria
+- Accurate retrieval of factual mutual fund information from the 10 indexed URLs
+- Strict adherence to facts-only responses
+- Consistent inclusion of valid source citations
+- Proper refusal of advisory and out-of-scope queries
+- Clean, minimal, and user-friendly interface
+
+Summary
+The goal is to build a trustworthy, transparent, and compliant mutual fund FAQ assistant that prioritizes factual accuracy over speculation. The system ensures users receive verified, source-backed scheme details from the 10 indexed Groww pages without any advisory bias.

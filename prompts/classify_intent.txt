@@ -1,0 +1,4 @@
+﻿Classify into one label only: factual_scheme | advisory | performance | out_of_scope.
+factual_scheme=one corpus scheme fact/overview. advisory=advice/compare/recommend. performance=returns/CAGR/XIRR/calc. out_of_scope=ELSS/statements/KYC/unknown fund/other.
+Unsure factual vs advisory → advisory. Unsure factual vs out_of_scope → out_of_scope.
+Reply with the label only.
