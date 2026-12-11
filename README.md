@@ -110,13 +110,36 @@ The schedule only runs once the repo is on GitHub with Actions enabled.
 
 ---
 
-## Run the UI
+## Run the UI (local Streamlit)
 
 ```bash
 streamlit run src/ui/app.py
 ```
 
 The UI loads the Phase 2 orchestrator once (cached). Chat state is ephemeral and clears on refresh. If `scheme_facts.json` or the vector index is missing/empty, the app shows an operator message instead of a stack trace.
+
+## Run the API (Railway / local)
+
+HTTP API for the Vercel frontend (see [`docs/deployment-plan.md`](docs/deployment-plan.md)):
+
+```bash
+uvicorn src.api.app:app --reload --port 8000
+```
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| `GET` | `/health` | Liveness |
+| `GET` | `/ready` | Knowledge base ready? |
+| `POST` | `/api/ask` | `{"question": "…"}` → body, source_url, last_updated |
+
+Set `CORS_ORIGINS` to your Vercel URL(s) in production. Optional `LLM_API_KEY` enables Groq classify/answer fallbacks; leave empty for template/extractive-only mode.
+
+Docker (Railway):
+
+```bash
+docker build -t rag-groww-api .
+docker run --rm -p 8000:8000 -e CORS_ORIGINS=http://localhost:3000 rag-groww-api
+```
 
 ---
 
@@ -131,6 +154,7 @@ Smoke / regression highlights:
 - Phase 0–1 contracts and ingestion tests
 - Phase 2 RAG / orchestrator golden tests
 - Phase 3 UI smoke: `tests/test_ui_smoke.py`
+- Phase D0 API: `tests/test_api.py`
 - Phase 4 compliance: `tests/test_compliance_regression.py`
 
 ---

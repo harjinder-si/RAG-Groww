@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+.env
+__pycache__
+*.pyc
+.pytest_cache
+data/raw/**
+!data/raw/.gitkeep
+data/vectorstore/**
+!data/vectorstore/.gitkeep
+docs/stitch-designs
+frontend/node_modules
+*.md
+!README.md

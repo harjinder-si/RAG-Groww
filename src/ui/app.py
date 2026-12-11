@@ -6,15 +6,18 @@ Calls the Phase 2 orchestrator only — no separate retrieval path.
 from __future__ import annotations
 
 import html
-import json
 from dataclasses import dataclass
 from datetime import date
 
 import streamlit as st
 
-from src.common.config import Settings, get_settings
+from src.common.config import get_settings
 from src.common.constants import DISCLAIMER
-from src.ingestion.embed_index import COLLECTION_NAME, open_client
+from src.common.kb import (
+    OPERATOR_MESSAGE,
+    indexed_scheme_count,
+    knowledge_base_status,
+)
 from src.rag.orchestrator import AskResult, Orchestrator
 
 PAGE_TITLE = "Mutual Fund FAQ Assistant"
@@ -45,15 +48,9 @@ KB_BODY = (
 )
 
 OPERATOR_HEADLINE = "Knowledge base not ready"
-OPERATOR_MESSAGE = (
-    "Scheme facts or the vector index is missing or empty. "
-    "Rebuild the corpus, then refresh this page."
-)
 INPUT_PLACEHOLDER = "Ask about expense ratio, exit load, riskometer, or benchmark..."
 INPUT_UNAVAILABLE = "Chat unavailable while knowledge base is not ready..."
 ASK_LABEL = "Ask"
-
-_FACTS_NAME = "scheme_facts.json"
 
 _SHORT_EXAMPLES: dict[str, str] = {
     EXAMPLE_QUESTIONS[1]: "Exit load for ICICI Prudential Flexi Cap Fund Direct Growth",
@@ -68,43 +65,6 @@ class ChatTurn:
     source_url: str | None = None
     last_updated: date | None = None
     label: str | None = None
-
-
-def knowledge_base_status(settings: Settings | None = None) -> str | None:
-    """Return an operator message when the KB is missing/empty; else None."""
-    active = settings if settings is not None else get_settings()
-    facts_path = active.structured_dir / _FACTS_NAME
-    if not facts_path.is_file():
-        return OPERATOR_MESSAGE
-    try:
-        rows = json.loads(facts_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return OPERATOR_MESSAGE
-    if not isinstance(rows, list) or len(rows) == 0:
-        return OPERATOR_MESSAGE
-
-    try:
-        client = open_client(active.vectorstore_dir)
-        names = {item.name for item in client.list_collections()}
-        if COLLECTION_NAME not in names:
-            return OPERATOR_MESSAGE
-        collection = client.get_collection(name=COLLECTION_NAME)
-        if collection.count() <= 0:
-            return OPERATOR_MESSAGE
-    except Exception:
-        return OPERATOR_MESSAGE
-    return None
-
-
-def indexed_scheme_count(settings: Settings | None = None) -> int:
-    """How many scheme rows are in scheme_facts.json (0 if unreadable)."""
-    active = settings if settings is not None else get_settings()
-    path = active.structured_dir / _FACTS_NAME
-    try:
-        rows = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError, TypeError):
-        return 0
-    return len(rows) if isinstance(rows, list) else 0
 
 
 def answer_label(intent: str) -> str:

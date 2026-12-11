@@ -1,0 +1,9 @@
+# Runtime deps for Railway / uvicorn (no Playwright, no Streamlit).
+httpx==0.29.0
+pydantic==2.14.4
+pyyaml==6.0.4
+python-dotenv==1.2.4
+chromadb==1.5.9
+sentence-transformers==6.3.0
+fastapi==0.128.0
+uvicorn[standard]==0.40.0
