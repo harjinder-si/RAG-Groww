@@ -1,5 +1,7 @@
 # Runtime deps for Railway / uvicorn (no Playwright, no Streamlit).
+# beautifulsoup4 is required because embed boot imports parse via chunk → ParsedDocument.
 httpx==0.29.0
+beautifulsoup4==4.15.0
 pydantic==2.14.4
 pyyaml==6.0.4
 python-dotenv==1.2.4
