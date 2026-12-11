@@ -7,11 +7,11 @@
   "purpose": null,
   "source_url": "https://groww.in/mutual-funds/icici-prudential-silver-etf-fof-direct-growth",
   "source_type": "groww_page",
-  "fetched_at": "2026-12-10T09:44:54Z",
+  "fetched_at": "2026-12-11T07:06:35Z",
   "sections": [
     {
       "name": "fees",
-      "content": "Expense ratio: 0.17% (Exclusive of GST & statutory charges). Min. for SIP: \u20b9100. Min. for 1st investment: \u20b9100. Min. for 2nd investment: \u20b9100. Minimum lumpsum investment: \u20b9100. Exit load: Exit load of 1% If redeemed within 15 days. Stamp duty on investment: 0.005% (from July 1st, 2020)."
+      "content": "Expense ratio: 0.20%. Min. for SIP: \u20b9100. Min. for 1st investment: \u20b9100. Min. for 2nd investment: \u20b9100. Minimum lumpsum investment: \u20b9100. Exit load: Exit load of 1% If redeemed within 15 days. Stamp duty on investment: 0.005% (from July 1st, 2020)."
     },
     {
       "name": "risk",
@@ -35,7 +35,7 @@
     },
     {
       "name": "aum_nav",
-      "content": "NAV: \u20b923.70 (as of 09 Dec '26). Fund size (AUM): \u20b94,402.95 Cr."
+      "content": "NAV: \u20b923.70 (as of 10 Dec '26). Fund size (AUM): \u20b94,402.95 Cr."
     },
     {
       "name": "holdings",
@@ -43,7 +43,7 @@
     },
     {
       "name": "contacts",
-      "content": "Registrar & Transfer Agent: Cams. RTA email: enq_h@camsonline.com. AMC contact: One BKC , A Wing ,13th Floor, Bandra Kurla Complex, Mumbai 400051."
+      "content": "Registrar & Transfer Agent: Cams. AMC contact: One BKC , A Wing ,13th Floor, Bandra Kurla Complex, Mumbai 400051."
     }
   ],
   "gap": null

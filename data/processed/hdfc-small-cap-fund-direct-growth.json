@@ -7,11 +7,11 @@
   "purpose": null,
   "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
   "source_type": "groww_page",
-  "fetched_at": "2026-12-10T09:43:35Z",
+  "fetched_at": "2026-12-11T07:06:26Z",
   "sections": [
     {
       "name": "fees",
-      "content": "Expense ratio: 0.64% (Exclusive of GST & statutory charges). Min. for SIP: \u20b9100. Min. for 1st investment: \u20b9100. Min. for 2nd investment: \u20b9100. Minimum lumpsum investment: \u20b9100. Exit load: Exit load of 1% if redeemed within 1 year. Stamp duty on investment: 0.005% (from July 1st, 2020)."
+      "content": "Expense ratio: 0.79%. Min. for SIP: \u20b9100. Min. for 1st investment: \u20b9100. Min. for 2nd investment: \u20b9100. Minimum lumpsum investment: \u20b9100. Exit load: Exit load of 1% if redeemed within 1 year. Stamp duty on investment: 0.005% (from July 1st, 2020)."
     },
     {
       "name": "risk",
@@ -35,7 +35,7 @@
     },
     {
       "name": "aum_nav",
-      "content": "NAV: \u20b9157.90 (as of 09 Dec '26). Fund size (AUM): \u20b940,825.89 Cr."
+      "content": "NAV: \u20b9156.53 (as of 10 Dec '26). Fund size (AUM): \u20b940,825.89 Cr."
     },
     {
       "name": "holdings",
@@ -43,7 +43,7 @@
     },
     {
       "name": "contacts",
-      "content": "Registrar & Transfer Agent: Cams. RTA email: enq_h@camsonline.com. AMC contact: Phone 022 \u2013 66316333; E-mail shareholders.relations@hdfcfund.com; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020."
+      "content": "Registrar & Transfer Agent: Cams. AMC contact: Phone 022 \u2013 66316333; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020."
     }
   ],
   "gap": null

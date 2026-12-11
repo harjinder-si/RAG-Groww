@@ -6,7 +6,7 @@
     "category": "Mid Cap",
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "facts": {
-      "expense_ratio": "0.59% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "0.73%",
       "exit_load": "1% if redeemed within 1 year",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%",
@@ -18,13 +18,13 @@
       "investment_objective": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Mid-Cap companies",
       "fund_managers": "Chirag Setalvad, Bhagyesh Kagalkar, Gopal Agrawal",
       "aum": "₹1,09,847.79 Cr",
-      "nav": "₹234.93 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
-      "amc_contact": "Phone 022 – 66316333; E-mail shareholders.relations@hdfcfund.com; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+      "nav": "₹232.82 (as of 10 Dec '26)",
+      "rta": "Cams",
+      "amc_contact": "Phone 022 – 66316333; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:43:23Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:25Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -36,7 +36,7 @@
     "category": "Small Cap",
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "facts": {
-      "expense_ratio": "0.64% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "0.79%",
       "exit_load": "1% if redeemed within 1 year",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%",
@@ -48,13 +48,13 @@
       "investment_objective": "The scheme seeks to provide long-term capital appreciation /income by investing predominantly in Small-Cap companies",
       "fund_managers": "Chirag Setalvad, Gopal Agrawal, Harish Bihani, Bhagyesh Kagalkar",
       "aum": "₹40,825.89 Cr",
-      "nav": "₹157.90 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
-      "amc_contact": "Phone 022 – 66316333; E-mail shareholders.relations@hdfcfund.com; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+      "nav": "₹156.53 (as of 10 Dec '26)",
+      "rta": "Cams",
+      "amc_contact": "Phone 022 – 66316333; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:43:35Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:26Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -66,7 +66,7 @@
     "category": "Large Cap",
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "facts": {
-      "expense_ratio": "0.81% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "1.00%",
       "exit_load": "1% if redeemed within 1 year",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%",
@@ -78,13 +78,13 @@
       "investment_objective": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies",
       "fund_managers": "Rahul Baijal, Bhagyesh Kagalkar, Gopal Agrawal",
       "aum": "₹41,863.23 Cr",
-      "nav": "₹1,294.67 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
-      "amc_contact": "Phone 022 – 66316333; E-mail shareholders.relations@hdfcfund.com; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+      "nav": "₹1,286.27 (as of 10 Dec '26)",
+      "rta": "Cams",
+      "amc_contact": "Phone 022 – 66316333; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:43:49Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:27Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -96,7 +96,7 @@
     "category": "Silver ETF FOF",
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "facts": {
-      "expense_ratio": "0.18% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "0.22%",
       "exit_load": "1%, if redeemed within 15 days",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within two years, returns are taxed as per your Income Tax slab. If you redeem after two years, returns are taxed at 12.5%",
@@ -108,13 +108,13 @@
       "investment_objective": "The scheme is seek to capital appreciation by investing in units of HDFC Silver ETF (HSETF)",
       "fund_managers": "Arun Agarwal, Nandita Menezes",
       "aum": "₹3,222.10 Cr",
-      "nav": "₹25.62 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
-      "amc_contact": "Phone 022 – 66316333; E-mail shareholders.relations@hdfcfund.com; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+      "nav": "₹25.62 (as of 10 Dec '26)",
+      "rta": "Cams",
+      "amc_contact": "Phone 022 – 66316333; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:44:01Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:29Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -126,7 +126,7 @@
     "category": "Multi Cap",
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "facts": {
-      "expense_ratio": "0.70% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "0.94%",
       "exit_load": "1% if redeemed within 1 year",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%",
@@ -138,13 +138,13 @@
       "investment_objective": "The scheme seeks to generate long term capital appreciation by investing in equity and equity related securities of large cap, mid cap and small cap companies",
       "fund_managers": "Amar Kalkundrikar, Gopal Agrawal, Bhagyesh Kagalkar",
       "aum": "₹19,080.08 Cr",
-      "nav": "₹20.52 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
-      "amc_contact": "Phone 022 – 66316333; E-mail shareholders.relations@hdfcfund.com; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+      "nav": "₹20.36 (as of 10 Dec '26)",
+      "rta": "Cams",
+      "amc_contact": "Phone 022 – 66316333; \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:44:15Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:31Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -156,7 +156,7 @@
     "category": "Small Cap",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth",
     "facts": {
-      "expense_ratio": "0.70% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "1.13%",
       "exit_load": "1% if redeemed upto 1 year",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%",
@@ -168,13 +168,13 @@
       "investment_objective": "The scheme seeks to generate capital appreciation by predominantly investing in equity and equity related securities of small cap stocks",
       "fund_managers": "Rajat Chandak, Aatur Shah, Gaurav Jain, Sakshat Goel",
       "aum": "₹9,740.99 Cr",
-      "nav": "₹101.55 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
+      "nav": "₹101.00 (as of 10 Dec '26)",
+      "rta": "Cams",
       "amc_contact": "One BKC , A Wing ,13th Floor, Bandra Kurla Complex, Mumbai 400051",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:44:28Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:32Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -186,7 +186,7 @@
     "category": "Large Cap",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-large-cap-fund-direct-growth",
     "facts": {
-      "expense_ratio": "0.71% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "0.99%",
       "exit_load": "1%, if redeemed within 1 month",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%",
@@ -198,13 +198,13 @@
       "investment_objective": "The scheme seeks to generate long term capital appreciation and income distribution to investors from a portfolio that is predominantly invested in equity and equity related securities of large cap companies",
       "fund_managers": "Sharmila D'Silva, Sankaran Naren, Vaibhav Dusad",
       "aum": "₹83,737.79 Cr",
-      "nav": "₹126.64 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
+      "nav": "₹125.76 (as of 10 Dec '26)",
+      "rta": "Cams",
       "amc_contact": "One BKC , A Wing ,13th Floor, Bandra Kurla Complex, Mumbai 400051",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:44:41Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:34Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -216,7 +216,7 @@
     "category": "Silver ETF FOF",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-silver-etf-fof-direct-growth",
     "facts": {
-      "expense_ratio": "0.17% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "0.20%",
       "exit_load": "1% If redeemed within 15 days",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within two years, returns are taxed as per your Income Tax slab. If you redeem after two years, returns are taxed at 12.5%",
@@ -228,13 +228,13 @@
       "investment_objective": "The scheme seeks a fund of fund scheme with the primary objective to generate returns by investing in units of ICICI Prudential Silver ETF",
       "fund_managers": "Ashwini Jemin Bharucha, Venus Ahuja, Manish Banthia, Nishit Patel",
       "aum": "₹4,402.95 Cr",
-      "nav": "₹23.70 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
+      "nav": "₹23.70 (as of 10 Dec '26)",
+      "rta": "Cams",
       "amc_contact": "One BKC , A Wing ,13th Floor, Bandra Kurla Complex, Mumbai 400051",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:44:54Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:35Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -246,7 +246,7 @@
     "category": "Mid Cap",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-mid-cap-direct-plan-growth",
     "facts": {
-      "expense_ratio": "0.85% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "1.06%",
       "exit_load": "1% if redeemed within 1 year",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%",
@@ -258,13 +258,13 @@
       "investment_objective": "This scheme aims to generate long term capital appreciation by investing in diversified midcap stocks portfolio. It will predominantly invest in companies with market capitalization falling between the lowest and the highest market capitalisation among the constituents of Nifty Midcap 100 Index",
       "fund_managers": "Sharmila D'Silva, Lalit Kumar",
       "aum": "₹8,453.30 Cr",
-      "nav": "₹386.69 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
+      "nav": "₹382.19 (as of 10 Dec '26)",
+      "rta": "Cams",
       "amc_contact": "One BKC , A Wing ,13th Floor, Bandra Kurla Complex, Mumbai 400051",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:45:05Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:37Z",
     "missing_fields": [
       "lock_in"
     ]
@@ -276,7 +276,7 @@
     "category": "Flexi Cap",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-flexi-cap-fund-direct-growth",
     "facts": {
-      "expense_ratio": "0.62% (Exclusive of GST & statutory charges)",
+      "expense_ratio": "0.84%",
       "exit_load": "1%, if redeemed within 1 month",
       "stamp_duty": "0.005% (from July 1st, 2020)",
       "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%",
@@ -288,13 +288,13 @@
       "investment_objective": "The scheme seeks to generate long-term capital appreciation by investing predominately in equity & equity related instruments across market capitalization",
       "fund_managers": "Rajat Chandak, Sharmila D'Silva",
       "aum": "₹28,614.10 Cr",
-      "nav": "₹23.04 (as of 09 Dec '26)",
-      "rta": "Cams; enq_h@camsonline.com",
+      "nav": "₹22.87 (as of 10 Dec '26)",
+      "rta": "Cams",
       "amc_contact": "One BKC , A Wing ,13th Floor, Bandra Kurla Complex, Mumbai 400051",
       "lock_in": null
     },
-    "last_updated": "2026-12-10",
-    "fetched_at": "2026-12-10T09:45:17Z",
+    "last_updated": "2026-12-11",
+    "fetched_at": "2026-12-11T07:06:39Z",
     "missing_fields": [
       "lock_in"
     ]
