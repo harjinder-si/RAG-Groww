@@ -295,11 +295,16 @@ Never commit secrets. Set keys only in Railway’s dashboard.
 
 ### Steps
 
-1. Create Vercel project from GitHub [`harjinder-si/RAG-Groww`](https://github.com/harjinder-si/RAG-Groww) (or monorepo subdirectory once `frontend/` exists).
-2. Framework preset: Next.js (or Other for Vite).
-3. Set `NEXT_PUBLIC_API_BASE_URL` to the Railway public origin (no trailing slash).
-4. Deploy production; copy production URL into Railway `CORS_ORIGINS`.
-5. Redeploy Railway if CORS changed; smoke-test Ask from the live site.
+1. Create Vercel project from GitHub [`harjinder-si/RAG-Groww`](https://github.com/harjinder-si/RAG-Groww).
+2. Set **Root Directory** to `frontend`. Framework preset: Next.js.
+3. Set `NEXT_PUBLIC_API_BASE_URL` to the Railway public origin (no trailing slash), e.g. `https://thriving-fulfillment-production-3a3173db.up.railway.app`.
+4. Deploy production; copy production URL into Railway:
+   ```text
+   CORS_ORIGINS=https://<vercel-domain>,http://localhost:3000
+   ```
+5. Redeploy / restart Railway so CORS picks up the new origin; smoke-test Ask from the live site.
+
+**Reminder:** after every new Vercel production domain, update Railway `CORS_ORIGINS` (comma-separated). Never put `LLM_API_KEY` on Vercel.
 
 ### Vercel project layout (suggested monorepo)
 
@@ -377,7 +382,7 @@ streamlit run src/ui/app.py
 
 - [ ] FastAPI `/health`, `/ready`, `/api/ask` implemented and tested offline  
 - [ ] `requirements-runtime.txt` (or Docker) omits Playwright  
-- [ ] Frontend talks only to API; disclaimer + 3 examples + operator state  
+- [x] Frontend talks only to API; disclaimer + 3 examples + operator state (`frontend/`)  
 - [ ] Railway service live; volume or boot-time embed verified  
 - [ ] `CORS_ORIGINS` includes production Vercel URL  
 - [ ] Vercel `NEXT_PUBLIC_API_BASE_URL` points at Railway  

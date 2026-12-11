@@ -110,13 +110,40 @@ The schedule only runs once the repo is on GitHub with Actions enabled.
 
 ---
 
-## Run the UI (local Streamlit)
+## Run the UI (Vercel / Next.js)
+
+Production UI lives in [`frontend/`](frontend/) and calls the Railway API only (no Python on Vercel, no `LLM_API_KEY` in the browser).
+
+```bash
+cd frontend
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_API_BASE_URL` | API origin (default: Railway production URL in `.env.example`) |
+
+### Deploy frontend on Vercel
+
+1. Root Directory = `frontend`
+2. Set `NEXT_PUBLIC_API_BASE_URL=https://thriving-fulfillment-production-3a3173db.up.railway.app`
+3. Deploy, then on Railway set:
+   ```text
+   CORS_ORIGINS=https://<vercel-domain>,http://localhost:3000
+   ```
+4. Restart Railway so CORS updates; smoke-test Ask from the live site.
+
+Details: [`frontend/README.md`](frontend/README.md) and [`docs/deployment-plan.md`](docs/deployment-plan.md).
+
+### Local Streamlit (optional)
 
 ```bash
 streamlit run src/ui/app.py
 ```
 
-The UI loads the Phase 2 orchestrator once (cached). Chat state is ephemeral and clears on refresh. If `scheme_facts.json` or the vector index is missing/empty, the app shows an operator message instead of a stack trace.
+Streamlit still loads the orchestrator in-process for local demos. Chat is ephemeral. Prefer Next.js → Railway for the production path.
 
 ## Run the API (Railway / local)
 
@@ -132,7 +159,13 @@ uvicorn src.api.app:app --reload --port 8000
 | `GET` | `/ready` | Knowledge base ready? |
 | `POST` | `/api/ask` | `{"question": "…"}` → body, source_url, last_updated |
 
-Set `CORS_ORIGINS` to your Vercel URL(s) in production. Optional `LLM_API_KEY` enables Groq classify/answer fallbacks; leave empty for template/extractive-only mode.
+**CORS (required after Vercel deploy):** set Railway `CORS_ORIGINS` to the production Vercel origin plus local Next.js:
+
+```text
+CORS_ORIGINS=https://<vercel-domain>,http://localhost:3000
+```
+
+Optional `LLM_API_KEY` enables Groq classify/answer fallbacks on Railway only; leave empty for template/extractive-only mode. Never put LLM keys in Vercel / `NEXT_PUBLIC_*`.
 
 Docker (Railway):
 
@@ -140,6 +173,8 @@ Docker (Railway):
 docker build -t rag-groww-api .
 docker run --rm -p 8000:8000 -e CORS_ORIGINS=http://localhost:3000 rag-groww-api
 ```
+
+Live API: https://thriving-fulfillment-production-3a3173db.up.railway.app
 
 ---
 
