@@ -12,30 +12,21 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Literal
-
 from bs4 import BeautifulSoup
-from pydantic import BaseModel, Field
 from pypdf import PdfReader
 
 from src.common.config import Settings, get_settings, is_fetch_target
 from src.common.schemas import SourceRegistry, SourceType
+from src.ingestion.documents import ParsedDocument, ParsedSection, SectionName
 from src.ingestion.fetch import MANIFEST_NAME as FETCH_MANIFEST_NAME
 from src.ingestion.fetch import FetchRecord, is_amc_host, load_registry
 
-SectionName = Literal[
-    "fees",
-    "risk",
-    "benchmark",
-    "tax",
-    "objective",
-    "managers",
-    "aum_nav",
-    "holdings",
-    "contacts",
-    "how_to",
-    "lock_in",
-]
+# Re-export for callers/tests that historically imported models from parse.
+__all__ = (
+    "ParsedDocument",
+    "ParsedSection",
+    "SectionName",
+)
 
 SECTION_ORDER: tuple[SectionName, ...] = (
     "fees",
@@ -189,25 +180,6 @@ _SECTION_BREAK = re.compile(
 )
 
 _WHITESPACE = re.compile(r"\s+")
-
-
-class ParsedSection(BaseModel):
-    name: SectionName
-    content: str
-
-
-class ParsedDocument(BaseModel):
-    document_id: str
-    kind: Literal["scheme", "shared"]
-    scheme_id: str | None = None
-    scheme_name: str | None = None
-    amc: str | None = None
-    purpose: str | None = None
-    source_url: str
-    source_type: SourceType | None = None
-    fetched_at: str | None = None
-    sections: list[ParsedSection] = Field(default_factory=list)
-    gap: str | None = None
 
 
 def load_fetch_manifest(settings: Settings | None = None) -> list[FetchRecord]:

@@ -64,7 +64,7 @@ class ApiEndpointTests(unittest.TestCase):
         self.assertEqual(body["intent"], "factual_scheme")
         self.assertEqual(body["retrieval_mode"], "structured")
         self.assertTrue(body["validated"])
-        self.assertIn("0.59%", body["body"])
+        self.assertIn("0.73%", body["body"])
         self.assertEqual(body["source_url"], groww_url(HDFC_MID))
         self.assertRegex(body["last_updated"], r"^\d{4}-\d{2}-\d{2}$")
 

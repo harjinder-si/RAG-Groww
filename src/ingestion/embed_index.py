@@ -27,8 +27,8 @@ from src.common.config import (
 from src.common.constants import AMC_NO_FETCH_HOSTS
 from src.common.schemas import ChunkRecord
 from src.ingestion.chunk import CHUNKS_NAME, load_processed_documents
+from src.ingestion.documents import ParsedDocument
 from src.ingestion.extract_facts import FACTS_NAME
-from src.ingestion.parse import ParsedDocument
 
 INGEST_MANIFEST_NAME = "ingest_manifest.json"
 COLLECTION_NAME = "mf_official_chunks"

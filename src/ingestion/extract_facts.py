@@ -18,8 +18,7 @@ from src.common.config import Settings, get_settings
 from src.common.schemas import SchemeFacts, SchemeRecord, SourceRegistry
 from src.ingestion import labels
 from src.ingestion.chunk import load_processed_documents
-from src.ingestion.fetch import load_registry
-from src.ingestion.parse import ParsedDocument
+from src.ingestion.documents import ParsedDocument
 
 FACTS_NAME = "scheme_facts.json"
 FACT_FIELDS: tuple[str, ...] = tuple(SchemeFacts.model_fields)
@@ -209,7 +208,12 @@ def extract_corpus(
     documents: list[ParsedDocument] | None = None,
 ) -> list[dict[str, object]]:
     active = settings if settings is not None else get_settings()
-    source = registry if registry is not None else load_registry(active)
+    if registry is None:
+        from src.ingestion.fetch import load_registry
+
+        source = load_registry(active)
+    else:
+        source = registry
     docs = documents if documents is not None else load_processed_documents(active.processed_dir)
     rows = build_scheme_rows(docs, source)
     write_scheme_facts(active.structured_dir, rows)

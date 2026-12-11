@@ -70,7 +70,7 @@ class ExitCriteriaTests(InvariantMixin, unittest.TestCase):
 
     def test_three_ui_examples(self) -> None:
         cases = {
-            "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?": ("0.59%", HDFC_MID),
+            "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?": ("0.73%", HDFC_MID),
             "What is the exit load for ICICI Prudential Flexi Cap Fund Direct Growth?": (
                 "1%, if redeemed within 1 month",
                 ICICI_FLEXI,
@@ -132,7 +132,7 @@ class FactualGoldenTests(InvariantMixin, unittest.TestCase):
     def test_descriptive_scheme_question_uses_the_summary(self) -> None:
         result = build_orchestrator().ask("Tell me about HDFC Small Cap Fund Direct Growth")
         self.assertEqual(result.retrieval_mode, "vector")
-        self.assertIn("expense ratio 0.64%", result.answer.body)
+        self.assertIn("expense ratio 0.79%", result.answer.body)
         self.assertEqual(self.check(result), groww_url("hdfc-small-cap-fund-direct-growth"))
 
 

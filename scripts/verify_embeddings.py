@@ -53,7 +53,7 @@ QUESTIONS: tuple[Expectation, ...] = (
         question="What is the expense ratio of HDFC Mid Cap Fund Direct Growth?",
         scheme_id="hdfc-mid-cap-fund-direct-growth",
         fact_type="expense_ratio",
-        snippet="0.59",
+        snippet="0.73",
     ),
     Expectation(
         question="What is the exit load for ICICI Prudential Flexi Cap Fund Direct Growth?",

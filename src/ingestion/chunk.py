@@ -23,7 +23,7 @@ from pathlib import Path
 from src.common.config import Settings, get_settings
 from src.common.schemas import ChunkRecord, FactType
 from src.ingestion import labels
-from src.ingestion.parse import ParsedDocument
+from src.ingestion.documents import ParsedDocument
 
 CHUNKS_NAME = "chunks.json"
 CHUNK_MANIFEST_NAME = "chunk_manifest.json"

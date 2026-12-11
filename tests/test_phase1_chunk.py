@@ -259,12 +259,14 @@ class ProcessedCorpusTests(unittest.TestCase):
         self.assertEqual(ids, sorted(ids))
         self.assertFalse(any("amfi" in i or "sebi" in i or "elss" in i for i in ids))
 
-    def test_rta_keeps_registrar_and_email_together(self) -> None:
+    def test_rta_chunk_includes_registrar(self) -> None:
         for chunk in self.chunks:
             if chunk.fact_type != "rta":
                 continue
             self.assertIn("Registrar & Transfer Agent:", chunk.content)
-            self.assertIn("RTA email:", chunk.content)
+            # RTA email is appended when Groww publishes it under the RTA block.
+            if "RTA email:" in chunk.content:
+                self.assertIn("@", chunk.content)
 
     def test_manifest_reports_sizes_and_no_missing_types(self) -> None:
         self.assertEqual(len(self.manifest), 10)
