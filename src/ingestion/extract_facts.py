@@ -50,8 +50,31 @@ def _plain(values: dict[str, str], label: str) -> str | None:
     return labels.strip_final_period(value) if value else None
 
 
-def extract_expense_ratio(values: dict[str, str]) -> str | None:
-    return _plain(values, labels.EXPENSE_RATIO)
+_EXPENSE_WITH_GST = re.compile(
+    r"(?i)Expense ratio:\s*(\d+(?:\.\d+)?%\s*\([^)]*Exclusive of[^)]*\))"
+)
+
+
+def extract_expense_ratio(
+    values: dict[str, str],
+    document: ParsedDocument | None = None,
+) -> str | None:
+    """Prefer GST-qualified expense text when the page published it.
+
+    Never keep a bare early SSR % when a hydrated ``Exclusive of GST`` form is
+    available in the fees section.
+    """
+    value = _plain(values, labels.EXPENSE_RATIO)
+    if value and re.search(r"(?i)exclusive of", value):
+        return value
+    if document is not None:
+        for section in document.sections:
+            if section.name != "fees":
+                continue
+            match = _EXPENSE_WITH_GST.search(section.content)
+            if match:
+                return labels.strip_final_period(match.group(1).strip()) or None
+    return value
 
 
 def extract_exit_load(values: dict[str, str]) -> str | None:
@@ -145,7 +168,7 @@ def fetched_date(document: ParsedDocument) -> date:
 def extract_scheme_facts(document: ParsedDocument) -> tuple[SchemeFacts, list[str]]:
     values = labeled_values(document)
     facts = SchemeFacts(
-        expense_ratio=extract_expense_ratio(values),
+        expense_ratio=extract_expense_ratio(values, document),
         exit_load=extract_exit_load(values),
         stamp_duty=extract_stamp_duty(values),
         tax_implication=extract_tax_implication(values),

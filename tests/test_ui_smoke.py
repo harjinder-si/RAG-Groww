@@ -104,7 +104,10 @@ class ExampleAnswerPathTests(unittest.TestCase):
 
     def test_three_examples_use_structured_groww_citations(self) -> None:
         expected = {
-            EXAMPLE_QUESTIONS[0]: ("0.73%", groww_url(HDFC_MID)),
+            EXAMPLE_QUESTIONS[0]: (
+                "0.59% (Exclusive of GST & statutory charges)",
+                groww_url(HDFC_MID),
+            ),
             EXAMPLE_QUESTIONS[1]: ("1%", groww_url(ICICI_FLEXI)),
             EXAMPLE_QUESTIONS[2]: ("Very High", groww_url(HDFC_LARGE)),
         }
@@ -188,12 +191,13 @@ class StreamlitAppSmokeTests(unittest.TestCase):
             at.run()
             # Click queues the example; the following run answers and rerenders.
             at.button[0].click().run()
-            if "0.73%" not in "\n".join(_element_text(at)):
+            if "0.59%" not in "\n".join(_element_text(at)):
                 at.run()
 
         self.assertFalse(at.exception)
         rendered = "\n".join(_element_text(at))
-        self.assertIn("0.73%", rendered)
+        self.assertIn("0.59%", rendered)
+        self.assertIn("Exclusive of GST", rendered)
         self.assertIn("groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth", rendered)
         self.assertIn("Last updated from sources:", rendered)
         self.assertNotIn("chunk_id", rendered)

@@ -16,7 +16,9 @@ from src.ingestion.extract_facts import (
     FACTS_NAME,
     build_scheme_rows,
     extract_corpus,
+    extract_expense_ratio,
     extract_scheme_facts,
+    labeled_values,
 )
 from src.ingestion.parse import ParsedDocument, ParsedSection
 from src.ingestion.schemes import build_source_registry
@@ -115,6 +117,28 @@ class LabelTests(unittest.TestCase):
 
 
 class ExtractFactsTests(unittest.TestCase):
+    def test_expense_ratio_prefers_gst_qualified_over_bare_ssr(self) -> None:
+        """If fees text still has a GST form, never keep a bare labeled SSR TER."""
+        document = _document(
+            sections=[
+                ParsedSection(
+                    name="fees",
+                    content=(
+                        "Expense ratio: 0.73%. "
+                        "Expense ratio: 0.59% (Exclusive of GST & statutory charges). "
+                        "Min. for SIP: ₹100."
+                    ),
+                ),
+            ]
+        )
+        # labeled_values keeps the first Label: value; extract must still prefer GST.
+        values = labeled_values(document)
+        self.assertEqual(values[labels.EXPENSE_RATIO], "0.73%.")
+        self.assertEqual(
+            extract_expense_ratio(values, document),
+            "0.59% (Exclusive of GST & statutory charges)",
+        )
+
     def test_maps_labels_onto_scheme_facts(self) -> None:
         facts, missing = extract_scheme_facts(_document())
         self.assertEqual(facts.expense_ratio, "0.59% (Exclusive of GST & statutory charges)")
@@ -200,6 +224,24 @@ class ProcessedCorpusTests(unittest.TestCase):
                 self.assertTrue(facts[field], f"{row['scheme_id']}: {field} missing")
             self.assertEqual(row["missing_fields"], ["lock_in"])
 
+    def test_expense_ratios_keep_gst_qualifier_not_bare_ssr_ter(self) -> None:
+        """Hydrated Groww pages publish Exclusive of GST; bare total TER must not be stored."""
+        rows = build_scheme_rows(self.documents, self.registry)
+        self.assertEqual(len(rows), 10)
+        for row in rows:
+            expense = row["facts"]["expense_ratio"]
+            with self.subTest(scheme=row["scheme_id"], expense=expense):
+                self.assertRegex(expense, r"\d+(\.\d+)?%")
+                self.assertIn(
+                    "Exclusive of GST",
+                    expense,
+                    f"{row['scheme_id']} expense_ratio looks like SSR total TER: {expense!r}",
+                )
+                # Mid Cap regression lock: visitor base TER, not 0.73% SSR.
+                if row["scheme_id"] == "hdfc-mid-cap-fund-direct-growth":
+                    self.assertIn("0.59%", expense)
+                    self.assertNotIn("0.73%", expense)
+
     def test_icici_mid_and_small_keep_distinct_additional_lumpsum(self) -> None:
         rows = {row["scheme_id"]: row for row in build_scheme_rows(self.documents, self.registry)}
         for scheme_id in (
@@ -208,7 +250,7 @@ class ProcessedCorpusTests(unittest.TestCase):
         ):
             facts = rows[scheme_id]["facts"]
             self.assertEqual(facts["min_lumpsum"], "₹5,000")
-            self.assertEqual(facts["min_lumpsum_additional"], "₹1,000")
+            self.assertEqual(facts["min_lumpsum_additional"], "₹100")
 
     def test_silver_and_equity_tax_rules_are_not_cross_wired(self) -> None:
         rows = {row["scheme_id"]: row for row in build_scheme_rows(self.documents, self.registry)}

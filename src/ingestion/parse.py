@@ -490,6 +490,29 @@ def _extract_contacts(lines: list[str]) -> str | None:
     return ". ".join(parts) + "."
 
 
+def _pick_expense_ratio(main: list[str]) -> str | None:
+    """Prefer the hydrated visitor TER (with Exclusive of GST) over bare SSR total TER.
+
+    Groww can leave both the early total TER and the hydrated base TER in the DOM
+    briefly; never prefer a bare early % when a GST-qualified figure is present.
+    """
+    bare: str | None = None
+    qualified: str | None = None
+    for index, line in enumerate(main):
+        if _norm_label(line) != "expense ratio":
+            continue
+        candidate = _value_after(main, index)
+        if not candidate or not re.match(r"^[\d₹]", candidate):
+            continue
+        # Keep the qualifier printed under the figure, e.g. "Exclusive of GST & statutory charges".
+        note = main[index + 2].strip() if index + 2 < len(main) else ""
+        if re.match(r"(?i)^exclusive of\b", note):
+            qualified = f"{candidate} ({note})"
+        elif bare is None:
+            bare = candidate
+    return qualified or bare
+
+
 def parse_groww_lines(lines: list[str]) -> dict[SectionName, str]:
     """Pull the factual sections out of one Groww scheme page.
 
@@ -501,17 +524,7 @@ def parse_groww_lines(lines: list[str]) -> dict[SectionName, str]:
 
     fees: list[str] = []
 
-    expense: str | None = None
-    for index, line in enumerate(main):
-        if _norm_label(line) == "expense ratio":
-            candidate = _value_after(main, index)
-            if candidate and re.match(r"^[\d₹]", candidate):
-                # Keep the qualifier printed under the figure, e.g. "Exclusive of GST & statutory charges".
-                note = main[index + 2].strip() if index + 2 < len(main) else ""
-                if re.match(r"(?i)^exclusive of\b", note):
-                    candidate = f"{candidate} ({note})"
-                expense = candidate
-                break
+    expense = _pick_expense_ratio(main)
     if expense:
         fees.append(_sentence("Expense ratio", expense))
 

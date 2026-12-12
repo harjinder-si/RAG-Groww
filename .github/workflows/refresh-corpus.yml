@@ -41,10 +41,13 @@ jobs:
 
       - name: Refresh Groww corpus
         # Fail the job on the first non-zero exit (no partial silent success).
+        # --browser is required: httpx-only SSR HTML can store total TER before
+        # Groww hydrates visitor-facing base TER + Exclusive of GST. Fetch exits
+        # non-zero on hydration miss so wrong expense ratios never get committed.
         run: |
           set -euo pipefail
           python -m src.ingestion.build_registry
-          python -m src.ingestion.fetch
+          python -m src.ingestion.fetch --browser
           python -m src.ingestion.parse
           python -m src.ingestion.extract_facts
           python -m src.ingestion.chunk

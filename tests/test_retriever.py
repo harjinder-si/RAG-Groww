@@ -27,7 +27,7 @@ class StructuredPathTests(unittest.TestCase):
         assert evidence is not None
         self.assertEqual(evidence.mode, "structured")
         self.assertEqual(evidence.field, "expense_ratio")
-        self.assertEqual(evidence.value, "0.73%")
+        self.assertEqual(evidence.value, "0.59% (Exclusive of GST & statutory charges)")
         self.assertEqual(evidence.source_url, groww_url(HDFC_MID))
         self.assertEqual(evidence.chunks, ())
         self.assertTrue(evidence.published)
@@ -38,7 +38,9 @@ class StructuredPathTests(unittest.TestCase):
         )
         assert evidence is not None
         self.assertEqual(evidence.scheme_id, HDFC_LARGE)
-        self.assertEqual(evidence.value, "1.00%")
+        self.assertEqual(
+            evidence.value, "0.81% (Exclusive of GST & statutory charges)"
+        )
 
     def test_tax_and_stamp_come_from_scheme_facts_not_chunks(self) -> None:
         tax = build_retriever().retrieve(
@@ -108,7 +110,7 @@ class StructuredPathTests(unittest.TestCase):
                 assert additional is not None and lumpsum is not None
                 self.assertEqual(additional.field, "min_lumpsum_additional")
                 self.assertEqual(lumpsum.field, "min_lumpsum")
-                self.assertIn("1,000", additional.value or "")
+                self.assertIn("100", additional.value or "")
                 self.assertIn("5,000", lumpsum.value or "")
                 self.assertNotEqual(additional.value, lumpsum.value)
 

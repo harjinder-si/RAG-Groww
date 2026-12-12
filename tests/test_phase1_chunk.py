@@ -160,7 +160,7 @@ class ProcessedCorpusTests(unittest.TestCase):
         ):
             mine = {c.fact_type: c for c in self.chunks if c.document_id == scheme_id}
             self.assertIn("₹5,000", mine["min_lumpsum"].content)
-            self.assertIn("₹1,000", mine["min_lumpsum_additional"].content)
+            self.assertIn("₹100", mine["min_lumpsum_additional"].content)
             self.assertNotEqual(mine["min_lumpsum"].content, mine["min_lumpsum_additional"].content)
 
     def test_equity_vs_silver_fof_tax_never_cross_wired(self) -> None:

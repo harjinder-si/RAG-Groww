@@ -42,9 +42,13 @@ BROWSER_SETTLE_TIMEOUT_MS = 15_000
 BROWSER_SETTLE_PAUSE_MS = 2_000
 # Groww hydrates fund-detail cards after paint; Exclusive-of-GST marks the
 # visitor-facing TER (base_expense_ratio) replacing the SSR total TER.
+# Fail closed: never save HTML until this marker is present and the figure settles.
 BROWSER_EXPENSE_HYDRATION_TIMEOUT_MS = 15_000
-BROWSER_VIEWPORT = {"width": 1440, "height": 900}
+BROWSER_EXPENSE_STABLE_POLLS = 3
+BROWSER_EXPENSE_STABLE_INTERVAL_MS = 500
+EXPENSE_GST_MARKER = "Exclusive of GST"
 MANIFEST_NAME = "fetch_manifest.json"
+BROWSER_VIEWPORT = {"width": 1440, "height": 900}
 
 Renderer = Literal["httpx", "playwright"]
 DocumentKind = Literal["scheme", "shared"]
@@ -153,6 +157,63 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def _read_hydrated_expense_figure(page: object) -> str:
+    """Return the expense % sitting with the Exclusive-of-GST note, or '' if absent."""
+    return str(
+        page.evaluate(  # type: ignore[attr-defined]
+            """() => {
+                const body = document.body?.innerText || '';
+                const match = body.match(
+                    /Expense\\s*ratio[\\s\\S]{0,120}?(\\d+(?:\\.\\d+)?\\s*%)[\\s\\S]{0,80}?Exclusive of GST/i
+                );
+                return match ? match[1].replace(/\\s+/g, '') : '';
+            }"""
+        )
+        or ""
+    )
+
+
+def await_expense_hydration(page: object) -> None:
+    """Hard gate: refuse to return until visitor-facing expense UI has settled.
+
+    Groww briefly paints SSR total TER (e.g. 0.73%), then hydrates to base TER plus
+    "Exclusive of GST & statutory charges" (e.g. 0.59%). Saving HTML before that swap
+    poisons scheme_facts / answers. This wait fails closed — timeout raises; callers
+    must not catch-and-continue into a raw write.
+    """
+    try:
+        page.wait_for_selector(  # type: ignore[attr-defined]
+            f"text={EXPENSE_GST_MARKER}",
+            timeout=BROWSER_EXPENSE_HYDRATION_TIMEOUT_MS,
+        )
+    except Exception as exc:
+        raise RuntimeError(
+            "expense_ratio_hydration_timeout: Exclusive of GST never appeared; "
+            "refusing to save SSR total TER"
+        ) from exc
+
+    previous = ""
+    stable = 0
+    for _ in range(BROWSER_EXPENSE_STABLE_POLLS * 4):
+        current = _read_hydrated_expense_figure(page)
+        if current and current == previous:
+            stable += 1
+            if stable >= BROWSER_EXPENSE_STABLE_POLLS - 1:
+                return
+        else:
+            stable = 0
+            previous = current
+        page.wait_for_timeout(BROWSER_EXPENSE_STABLE_INTERVAL_MS)  # type: ignore[attr-defined]
+
+    if previous:
+        # GST marker is present and we saw a figure at least once — accept last read.
+        return
+    raise RuntimeError(
+        "expense_ratio_hydration_timeout: expense figure next to Exclusive of GST "
+        "never settled; refusing to save SSR total TER"
+    )
+
+
 def default_playwright_renderer(url: str) -> str:
     """Render a page with Chromium. Raises on missing Playwright or render failure."""
     try:
@@ -179,14 +240,8 @@ def default_playwright_renderer(url: str) -> str:
                 page.wait_for_load_state("networkidle", timeout=BROWSER_SETTLE_TIMEOUT_MS)
             except Exception:  # noqa: BLE001 - a busy page is still usable after the grace period
                 pass
-            # Groww swaps SSR total TER for base TER + "Exclusive of GST…" after hydration.
-            try:
-                page.wait_for_selector(
-                    "text=Exclusive of GST",
-                    timeout=BROWSER_EXPENSE_HYDRATION_TIMEOUT_MS,
-                )
-            except Exception:  # noqa: BLE001 - older layouts omit the GST note
-                pass
+            # Fail closed: never save until base TER + Exclusive of GST is visible/stable.
+            await_expense_hydration(page)
             page.wait_for_timeout(BROWSER_SETTLE_PAUSE_MS)
             return page.content()
         finally:
@@ -342,6 +397,7 @@ def _fetch_one(
                 rendered = render_html(final_url)
             except Exception as exc:
                 _clear_siblings(raw_dir, target.document_id)
+                detail = str(exc).strip() or type(exc).__name__
                 return (
                     FetchRecord(
                         document_id=target.document_id,
@@ -351,7 +407,7 @@ def _fetch_one(
                         status_code=200,
                         fetched_at=fetched_at,
                         content_type=content_type,
-                        gap=f"client_rendered_shell:{type(exc).__name__}",
+                        gap=f"client_rendered_shell:{detail}",
                     ),
                     True,
                 )
@@ -478,14 +534,29 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--browser",
         action="store_true",
-        help="render the ten Groww scheme pages in Chromium so the snapshot matches what a visitor sees",
+        default=True,
+        help="render schemes in Chromium (default; required so expense TER matches the visitor UI)",
+    )
+    parser.add_argument(
+        "--http-only",
+        action="store_true",
+        help="skip Playwright (debug only; can save wrong SSR total TER — never use in CI)",
     )
     args = parser.parse_args(argv)
-    records = fetch_documents(browser_kinds=("scheme",) if args.browser else ())
+    # Scheme pages always need Chromium: httpx alone captures SSR total TER before
+    # Groww hydrates the visitor-facing base TER + Exclusive of GST.
+    browser_kinds: tuple[str, ...] = () if args.http_only else ("scheme",)
+    records = fetch_documents(browser_kinds=browser_kinds)
     saved = sum(1 for record in records if record.path)
     gaps = sum(1 for record in records if record.gap)
     print(f"Fetched {len(records)} documents: {saved} saved, {gaps} gaps.")
     print(f"Manifest: {get_settings().raw_dir / MANIFEST_NAME}")
+    # Fail closed for corpus refresh: a hydration miss must not proceed to parse/commit.
+    failed = [record for record in records if record.gap or not record.path]
+    if failed:
+        for record in failed:
+            print(f"  FAIL {record.document_id}: {record.gap or 'missing_path'}")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

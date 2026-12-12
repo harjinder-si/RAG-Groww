@@ -4,7 +4,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 58,
+    "max_embed_words": 64,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -31,7 +31,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 59,
+    "max_embed_words": 65,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -58,7 +58,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 72,
+    "max_embed_words": 78,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -85,7 +85,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 59,
+    "max_embed_words": 65,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -112,7 +112,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 60,
+    "max_embed_words": 66,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -139,7 +139,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-flexi-cap-fund-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 68,
+    "max_embed_words": 74,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -166,7 +166,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-large-cap-fund-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 79,
+    "max_embed_words": 85,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -193,7 +193,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-mid-cap-direct-plan-growth",
     "chunk_count": 17,
-    "max_embed_words": 91,
+    "max_embed_words": 97,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -220,7 +220,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-silver-etf-fof-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 71,
+    "max_embed_words": 77,
     "fact_types": [
       "amc_contact",
       "aum",
@@ -247,7 +247,7 @@
     "kind": "scheme",
     "source_url": "https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth",
     "chunk_count": 17,
-    "max_embed_words": 69,
+    "max_embed_words": 75,
     "fact_types": [
       "amc_contact",
       "aum",

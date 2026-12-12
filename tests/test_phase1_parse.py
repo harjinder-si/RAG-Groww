@@ -314,6 +314,19 @@ class GrowwParseTests(unittest.TestCase):
         fees = parse_groww_lines(html_to_lines(html))["fees"]
         self.assertIn("Expense ratio: 0.59% (Exclusive of GST & statutory charges).", fees)
 
+    def test_expense_ratio_prefers_hydrated_gst_over_ssr_bare(self) -> None:
+        """SSR total TER must not win when the hydrated base TER + GST note is present."""
+        lines = html_to_lines(groww_html(expense="0.73%"))
+        # Simulate both values in the DOM: early SSR 0.73%, then hydrated 0.59% + GST.
+        expense_at = next(i for i, line in enumerate(lines) if line.strip().lower() == "expense ratio")
+        lines[expense_at + 1] = "0.73%"
+        lines.insert(expense_at + 2, "Expense ratio")
+        lines.insert(expense_at + 3, "0.59%")
+        lines.insert(expense_at + 4, "Exclusive of GST & statutory charges")
+        fees = parse_groww_lines(lines)["fees"]
+        self.assertIn("Expense ratio: 0.59% (Exclusive of GST & statutory charges).", fees)
+        self.assertNotIn("0.73%", fees)
+
     def test_expense_ratio_comes_from_the_visible_value(self) -> None:
         self.assertIn("Expense ratio: 1.15%.", self.sections(expense="1.15%")["fees"])
 

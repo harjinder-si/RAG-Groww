@@ -83,14 +83,14 @@ Re-run ingestion in this order after Groww layout or published facts change:
 
 ```bash
 python -m src.ingestion.build_registry
-python -m src.ingestion.fetch
+python -m src.ingestion.fetch --browser
 python -m src.ingestion.parse
 python -m src.ingestion.extract_facts
 python -m src.ingestion.chunk
 python -m src.ingestion.embed_index
 ```
 
-Live Groww fetches happen only when you run this pipeline on purpose. Unit tests stay offline.
+Scheme pages are rendered in Chromium so expense ratios match the visitor UI (base TER + Exclusive of GST), not the early SSR total TER. Fetch fails closed if that hydration never appears. Live Groww fetches happen only when you run this pipeline on purpose. Unit tests stay offline.
 
 ### Scheduled corpus refresh
 

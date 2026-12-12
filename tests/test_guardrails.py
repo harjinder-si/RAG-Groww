@@ -39,7 +39,7 @@ class PiiTests(unittest.TestCase):
     def test_scheme_facts_do_not_trip_the_detectors(self) -> None:
         safe = [
             "Min. for SIP: ₹100.",
-            "Expense ratio: 0.73%",
+            "Expense ratio: 0.59% (Exclusive of GST & statutory charges)",
             "Exit load of 1% if redeemed within 1 year.",
             "Benchmark: Nifty 100 Total Return Index",
             "returns exceeding Rs 1.25 lakh in a financial year",

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import tempfile
 import unittest
@@ -9,13 +10,17 @@ from pathlib import Path
 
 import httpx
 
+import src.ingestion.fetch as fetch_mod
 from src.common.config import Settings
 from src.common.constants import AMFI_EDUCATION_URL, SCHEME_FACTSHEET_URLS, SCHEME_SOURCE_URLS
 from src.common.schemas import PerformancePolicy, SchemeSource, SharedDocument, SourceRegistry
 from src.ingestion.fetch import (
+    EXPENSE_GST_MARKER,
     MANIFEST_NAME,
     REQUEST_INTERVAL_SECONDS,
     REQUEST_TIMEOUT_SECONDS,
+    await_expense_hydration,
+    default_playwright_renderer,
     fetch_documents,
     is_html_shell,
     iter_fetch_targets,
@@ -392,6 +397,81 @@ class FetchTests(unittest.TestCase):
         self.assertTrue(is_html_shell(SHORT_HTML, "text/html"))
         self.assertFalse(is_html_shell(REAL_HTML, "text/html"))
         self.assertGreaterEqual(len(visible_text(REAL_HTML)), 200)
+
+    def test_expense_hydration_wait_is_required_not_fail_open(self) -> None:
+        """Renderer must call the hard GST gate; a miss must raise (never except:pass + save)."""
+        source = inspect.getsource(default_playwright_renderer)
+        self.assertIn("await_expense_hydration", source)
+        # The old fail-open pattern swallowed GST timeout and still returned content.
+        self.assertNotRegex(
+            source,
+            r"wait_for_selector\(\s*[\"']text=Exclusive of GST[\"'].*?except Exception.*?pass",
+            "GST wait must not be wrapped in except:pass",
+        )
+        gate_source = inspect.getsource(await_expense_hydration)
+        self.assertIn(EXPENSE_GST_MARKER, gate_source)
+        self.assertIn("expense_ratio_hydration_timeout", gate_source)
+        self.assertIn("raise RuntimeError", gate_source)
+
+    def test_await_expense_hydration_raises_when_gst_never_appears(self) -> None:
+        class FakePage:
+            def wait_for_selector(self, *_args, **_kwargs):
+                raise TimeoutError("selector not found")
+
+            def wait_for_timeout(self, *_args, **_kwargs):
+                return None
+
+            def evaluate(self, *_args, **_kwargs):
+                return ""
+
+        with self.assertRaises(RuntimeError) as ctx:
+            await_expense_hydration(FakePage())
+        self.assertIn("expense_ratio_hydration_timeout", str(ctx.exception))
+
+    def test_await_expense_hydration_accepts_stable_gst_figure(self) -> None:
+        class FakePage:
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def wait_for_selector(self, selector, **_kwargs):
+                if EXPENSE_GST_MARKER not in selector:
+                    raise AssertionError(f"expected GST marker in {selector!r}")
+
+            def wait_for_timeout(self, *_args, **_kwargs):
+                return None
+
+            def evaluate(self, *_args, **_kwargs):
+                self.calls += 1
+                return "0.59%"
+
+        await_expense_hydration(FakePage())
+
+    def test_hydration_failure_is_gap_and_does_not_save_html(self) -> None:
+        registry = _registry(MID)
+
+        def render(_url: str) -> str:
+            raise RuntimeError(
+                "expense_ratio_hydration_timeout: Exclusive of GST never appeared; "
+                "refusing to save SSR total TER"
+            )
+
+        records = _run(
+            self.settings,
+            registry,
+            _html_handler(),
+            render_html=render,
+            browser_kinds=("scheme",),
+        )
+        self.assertTrue(records[0].gap and "expense_ratio_hydration" in records[0].gap)
+        self.assertIsNone(records[0].path)
+        self.assertFalse((self.settings.raw_dir / f"{MID}.html").exists())
+
+    def test_cli_defaults_to_browser_kinds_for_schemes(self) -> None:
+        """Corpus refresh must not quietly use httpx-only SSR snapshots."""
+        source = inspect.getsource(fetch_mod.main)
+        self.assertIn('browser_kinds', source)
+        self.assertIn('"scheme"', source)
+        self.assertIn("SystemExit", source)
 
 
 if __name__ == "__main__":
