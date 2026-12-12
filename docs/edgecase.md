@@ -42,6 +42,17 @@ Practical catalog aligned with [`architecture.md`](architecture.md), [`implement
 |----|----------------------|----------------------|-------------------|----------------|
 | E-09 | `Expense ratio of HDFC Small Cap Fund Direct Growth?` | `factual_scheme` → structured filtered by `scheme_id` | Answer only that scheme’s Groww fact + its Groww URL — never Mid Cap / Large Cap sibling numbers. | Cosine without `scheme_id` filter mixes siblings. |
 
+## 5b. Expense-ratio SSR vs hydrated visitor TER (ingestion)
+
+Groww briefly paints **SSR total TER**, then hydrates **base TER + “Exclusive of GST & statutory charges”**. This affects **all 10** scheme URLs, not only Mid Cap. Saving HTML too early (httpx-only or fail-open Playwright wait) puts the wrong number into `scheme_facts` and every factual expense answer.
+
+| ID | Situation (example) | Expected path | Expected behavior | Why it matters |
+|----|---------------------|---------------|-------------------|----------------|
+| E-09a | Mid Cap expense ask after a good snapshot | `factual_scheme` → structured | Body includes **~`0.59% (Exclusive of GST & statutory charges)`** — **not** bare SSR `0.73%`. Cite Mid Cap Groww URL. | Visitor-facing TER is the product truth. |
+| E-09b | Ingest: Playwright timeout before “Exclusive of GST” | Fetch gap (fail closed) | Do **not** overwrite raw/structured with SSR DOM; fetch/CI exit non-zero. | Fail-open `except: pass` reintroduced wrong TERs via daily refresh. |
+| E-09c | Parse/extract when both bare `%` and GST-qualified text exist | Extract preference | Prefer GST-qualified expense; never keep bare early `%` when hydrated form is present. | DOM can briefly contain both values. |
+| E-09d | Corpus refresh / scheduler | `.github/workflows/refresh-corpus.yml` | Always `python -m src.ingestion.fetch --browser`; never `--http-only`. | httpx-only snapshots are SSR total TER. |
+
 ## 6. Descriptive “about” / holdings vs benchmark
 
 | ID | User input (example) | Expected intent/path | Expected behavior | Why it matters |
@@ -122,4 +133,4 @@ Practical catalog aligned with [`architecture.md`](architecture.md), [`implement
 | Performance | AMC factsheet / portal or scheme Groww URL (no %) |
 | Factual (published) | That scheme’s Groww URL only |
 
-Executable coverage for buckets 2–3 and 7–12 lives in `tests/test_compliance_regression.py`. This file is the human catalog; it does not replace those tests.
+Executable coverage for buckets 2–3 and 7–12 lives in `tests/test_compliance_regression.py`. Expense hydration / GST preference locks live in `tests/test_phase1_fetch.py`, `tests/test_phase1_parse.py`, `tests/test_phase1_extract.py`, and Mid Cap golden/UI/API expense expectations. This file is the human catalog; it does not replace those tests.

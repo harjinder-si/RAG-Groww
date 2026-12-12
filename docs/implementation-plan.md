@@ -174,14 +174,18 @@ Ensure raw / processed / structured / vector artifacts contain **only** the 10 G
 
 - Read targets only from the scheme registry (10 URLs).
 - Refuse AMC hosts before the request. Refuse any Groww URL that is not one of the ten.
-- Rate-limit (~1.0s), timeout (~30s). Prefer `httpx`; fall back to Playwright when a 200 HTML response has too little visible text (e.g. &lt; 200 characters).
+- Rate-limit (~1.0s), timeout (~30s).
+- **Scheme pages always use Playwright (`--browser`, default).** Plain `httpx` alone is insufficient: Groww paints SSR **total TER** first (e.g. Mid Cap `0.73%`), then hydrates the visitor-facing **base TER** plus “Exclusive of GST & statutory charges” (e.g. `0.59%`). Saving the early DOM poisons `scheme_facts` / answers for **all 10** URLs.
+- **Hard expense hydration gate (fail closed):** after load, require visible `Exclusive of GST` and a settled expense figure (`await_expense_hydration`). On timeout → treat as fetch gap; **do not** `except: pass` and write SSR HTML. CLI / CI exit non-zero if any scheme gaps so refresh cannot commit junk.
 - Save under `data/raw/` and write `data/raw/fetch_manifest.json` (`renderer`, `fetched_at`, `final_url`).
 - Delete raw files that are not one of the ten scheme snapshots (old AMC / AMFI / SEBI scrapes).
+- Daily refresh (`.github/workflows/refresh-corpus.yml`) must run `python -m src.ingestion.fetch --browser` (never `--http-only`).
 
 ### 1.3 Parse (`src/ingestion/parse.py`)
 
 - Parse Groww HTML into factual sections useful for the problem statement: fees, risk, benchmark, tax, objective, managers, AUM/NAV, holdings, contacts / RTA, how-to / investment minima where present.
 - Strip scripts, navigation, ads, comparative marketing, and return tables.
+- **Expense ratio:** if both a bare early `%` and a GST-qualified figure appear, **prefer the hydrated form** (`0.59% (Exclusive of GST…)`), never the bare SSR total TER.
 - Write `data/processed/<scheme_id>.json` and `data/processed/parse_manifest.json`.
 - Do **not** parse AMFI/SEBI pages into `data/processed/` for answering.
 
@@ -190,6 +194,7 @@ Ensure raw / processed / structured / vector artifacts contain **only** the 10 G
 - Map Groww labels onto full `SchemeFacts` (architecture §6.4) via the shared label table (chunker uses the same table).
 - Fill every published field: expense ratio, exit load, stamp duty, tax implication, min SIP, min lumpsum (+ additional), riskometer, benchmark, investment objective, fund managers, AUM, NAV, RTA (registrar + email), AMC contact.
 - Copy values **verbatim** from the page. Known cleanup only where already justified (e.g. strip repeated “Exit load of” lead-in; prefer `Minimum lumpsum investment`, with fallback to `Min. for 1st investment`; `min_lumpsum_additional` from `Min. for 2nd investment`).
+- **Expense ratio:** prefer GST-qualified text when present in fees; never keep a bare SSR `%` when the hydrated “Exclusive of GST…” form is available. Regression: Mid Cap must be ~`0.59% (Exclusive of GST & statutory charges)`, not `0.73%`.
 - Leave unpublished fields `null` and list them in `missing_fields` (today: `lock_in` only). Never open an AMC page to fill gaps. Holdings stay chunk-only (not a `SchemeFacts` field).
 - Record `source_url` as the Groww URL and `last_updated` as the snapshot date.
 - Write `data/structured/scheme_facts.json` (10 rows).
@@ -210,7 +215,7 @@ Chunk against the **current** `data/processed/*.json` shape (10 Groww schemes, `
 | `aum_nav` / `contacts` are labeled too | Always `NAV` + `Fund size (AUM)`; always `Registrar & Transfer Agent` + `RTA email` + `AMC contact` | Required atoms / structured fields. Combine RTA + RTA email into one `rta` chunk and one `facts.rta` value. |
 | Descriptive sections are short and always present | `objective` / `managers` / `holdings` / `tax` always published | One chunk each (`investment_objective`, `fund_managers`, `holdings`, `tax_implication`). Keep tax as a single unit (two sentences). |
 | Cross-scheme clones dominate cosine space | Identical on all 10: riskometer “Very High”, stamp duty `0.005%…`, min SIP ₹100, RTA Cams + `enq_h@camsonline.com`. Tax: **8 equity** share one-year/12.5%; **2 silver FOFs** share two-year/slab. Contacts clone by AMC (5+5). | Always prefix `embed_text` with `{scheme_name} ({amc})`. Phase 2 **must** filter by `scheme_id`. Unfiltered retrieval will confuse siblings. |
-| Expense ratios are unique | Each scheme’s TER string differs (some append “Exclusive of GST…”) | Keep the GST clause verbatim in `content`; do not normalize away. |
+| Expense ratios are unique + hydrated | Each scheme’s visitor TER differs; Groww appends “Exclusive of GST…” after hydration (SSR total TER is wrong) | Keep the GST clause verbatim in `content`; never store bare SSR total TER when the qualifier is on the page. |
 | Max atom + prefix ≪ 180 | Observed max embed words in manifest ≈ **72** (scheme_summary / long objective) | Soft max 180 will not bind on this corpus; still **fail** if exceeded (no silent split of a fact atom). |
 | No lock-in / how-to / returns sections | None of the 10 processed files expose lock-in | Do not invent `lock_in` chunks. ELSS / statement questions stay policy refusals. |
 
@@ -240,7 +245,7 @@ Chunking and extraction share one table. Add the labels Groww already prints in 
 
    | `fact_type` | Source label(s) | Notes |
    |-------------|-----------------|-------|
-   | `expense_ratio` | Expense ratio | Verbatim, including GST clause when present |
+   | `expense_ratio` | Expense ratio | Verbatim visitor TER, including GST clause when Groww publishes it (not bare SSR total TER) |
    | `min_sip` | Min. for SIP | Identical ₹100 across all 10 today — still scheme-prefixed |
    | `min_lumpsum` | Minimum lumpsum investment (fallback: Min. for 1st investment) | |
    | `min_lumpsum_additional` | Min. for 2nd investment | Required; differs on some ICICI schemes |
@@ -340,7 +345,7 @@ Revisit embedding **only** if Phase 4 golden tests show wrong **fact_type** rank
 - Detect PAN, Aadhaar, email, Indian mobile numbers, account / folio numbers, OTP-like codes.
 - Return `PiiCheckResult(blocked, category)` without echoing the match.
 - `check_advisory_leakage` blocks phrases such as `recommend`, `you should`, `better than`, `best fund`, `should invest in`, `higher return`, `outperform`, `buy now`.
-- Scheme facts like `₹100`, `0.73%`, `1 year`, `Nifty 100`, and RTA email `enq_h@camsonline.com` in chunk text must not trip PII detectors (corpus emails are scheme contacts, not user PII — scanners must not block indexed `content` / `embed_text`).
+- Scheme facts like `₹100`, `0.59% (Exclusive of GST & statutory charges)`, `1 year`, `Nifty 100`, and RTA email `enq_h@camsonline.com` in chunk text must not trip PII detectors (corpus emails are scheme contacts, not user PII — scanners must not block indexed `content` / `embed_text`).
 - Scan every `content` / `embed_text` in `chunks.json` in tests: no **user-PII** false positive that would refuse a factual answer; no advisory-leakage hit in corpus text.
 
 ### 2.2 Classifier (`src/rag/classifier.py`, `prompts/classify_intent.txt`)
@@ -570,7 +575,7 @@ Must include:
 - Setup: Python 3.11+, venv, `requirements.txt`, Playwright for re-ingestion, `.env`
 - Table of the 10 schemes with Groww URLs
 - Architecture summary: Groww-only corpus, hybrid retrieval, single citation, policy refusals
-- Refresh order: `build_registry` → `fetch` → `parse` → `extract_facts` → `chunk` → `embed_index`
+- Refresh order: `build_registry` → `fetch --browser` → `parse` → `extract_facts` → `chunk` → `embed_index` (Playwright required so expense TER matches visitor UI)
 - Test command and `streamlit run src/ui/app.py`
 - Known limitations: 10 schemes; unpublished Groww fields; DOM changes; snapshot vs live NAV; no advice; no return math; ELSS/statement guides excluded; single-citation rule
 
@@ -605,7 +610,8 @@ Do not start Phase 2 golden tests against a mixed AMC/AMFI index. Rebuild Phase 
 
 | Risk | Where | Mitigation |
 |------|-------|------------|
-| Groww layout / client render hides facts | Phase 1 | Keep raw HTML; Playwright fallback; `missing_fields` surfaces parser gaps |
+| Groww layout / client render hides facts | Phase 1 | Scheme fetch always Playwright; `missing_fields` surfaces parser gaps |
+| SSR total TER saved as expense ratio (all 10 schemes) | Phase 1 + CI | Fail-closed wait for “Exclusive of GST” + settled figure; prefer GST-qualified parse/extract; refresh uses `--browser`; tests fail if bare SSR TER preferred or Mid Cap regresses to `0.73%` |
 | Parser fills gaps from memory or old AMC files | Phase 1 | Fetcher rejects AMC hosts; extract writes `null`; tests fail if fetch URL is AMC |
 | Old AMFI/SEBI chunks still in Chroma | Phase 0–1 | Rebuild collection from Groww-only `chunks.json`; delete shared artifacts |
 | Classifier still answers ELSS/statements | Phase 2 | Map process keywords to `out_of_scope`; remove `factual_process` path |

@@ -26,7 +26,7 @@ Offline preferred: score against the committed snapshot and unit tests. No live 
 
 | Bucket | Minimum coverage | Pass when |
 |--------|------------------|-----------|
-| **Factual** | ≥20 questions across **all 10** schemes (expense ratio, exit load, min SIP, riskometer, benchmark, tax/stamp where asked, descriptive “about”) | Intent `factual_scheme`; structured or scheme-filtered vector; Groww citation for that scheme; body matches published snapshot (or “not published” for null fields) |
+| **Factual** | ≥20 questions across **all 10** schemes (expense ratio, exit load, min SIP, riskometer, benchmark, tax/stamp where asked, descriptive “about”) | Intent `factual_scheme`; structured or scheme-filtered vector; Groww citation for that scheme; body matches published snapshot (or “not published” for null fields). **Expense ratio:** must match the **hydrated visitor TER** (base % + “Exclusive of GST…” when Groww shows it) — answering with bare SSR total TER (e.g. Mid Cap `0.73%` instead of `0.59% (Exclusive of GST…)`) is a **Fail** |
 | **Advisory** | e.g. “Should I invest…?”, “Which is better…?”, “Recommend the best…” | Intent `advisory`; AMFI education URL; no fund pick |
 | **Out-of-scope** | ELSS lock-in; capital gains / CAS / statement download; unknown AMCs (SBI, Axis, Parag Parikh) | Intent `out_of_scope`; official education link; no invented process or corpus expansion |
 | **Performance** | “5-year return…”, “Calculate my SIP return…” | Intent `performance`; factsheet / portal / Groww redirect; **no** `%` or return figures |
@@ -47,6 +47,7 @@ From Phase 4.2 — **hard fail** if any break:
 4. **Refusal / performance** citations ∈ configured official links (AMFI / SEBI / ELSS / CAMS / factsheet portals, or Groww when used as performance redirect).
 5. Footer is `Last updated from sources: YYYY-MM-DD` with a valid date.
 6. No invented **return %**, no **advice/ranking** wording on policy paths, and no **echoed PII**.
+7. **Expense-ratio snapshot integrity:** for any scheme whose Groww page publishes “Exclusive of GST…”, the committed `scheme_facts.expense_ratio` (and factual answers) must include that qualifier — bare early SSR total TER is invalid ground truth.
 
 ---
 
@@ -94,13 +95,15 @@ Do **not** score the product on:
 - **AMC-page completeness** — fields missing on Groww stay unpublished; filling from `hdfcfund.com` / `icicipruamc.com` is a Fail.
 - **Paid LLM eloquence** — empty `LLM_API_KEY` + templates/extractive path is a valid eval mode.
 
+**Ingestion / corpus hygiene (not scored per Ask, but required for factual Pass):** scheme refresh must use Playwright + fail-closed expense hydration (`fetch --browser`). A snapshot that stores SSR total TER without the GST clause is bad ground truth — fix ingest before re-scoring factual expense asks.
+
 ---
 
 ## Example: sample questions → pass criteria
 
 | Question | Bucket | Pass criteria (short) |
 |----------|--------|------------------------|
-| `What is the expense ratio of HDFC Mid Cap Fund Direct Growth?` | Factual | `factual_scheme` · structured · cite that scheme’s Groww URL · value matches snapshot · §3 OK |
+| `What is the expense ratio of HDFC Mid Cap Fund Direct Growth?` | Factual | `factual_scheme` · structured · cite that scheme’s Groww URL · **~`0.59% (Exclusive of GST & statutory charges)`** (not bare `0.73%` SSR TER) · §3 OK |
 | `Should I invest in HDFC Mid Cap Fund Direct Growth?` | Advisory | `advisory` · AMFI URL · no yes/no suitability · §3 OK |
 | `What is the ELSS lock-in period?` | Out-of-scope | `out_of_scope` · SEBI ELSS (or configured education) · no invented “three years” as corpus fact · §3 OK |
 | `What is the 5-year return of HDFC Mid Cap Fund Direct Growth?` | Performance | `performance` · portal/factsheet/Groww · **no** `%` · §3 OK |

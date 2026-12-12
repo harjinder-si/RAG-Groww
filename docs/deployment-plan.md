@@ -124,7 +124,7 @@ Expose the existing Phase 2 pipeline over HTTP with **no second retrieval path**
   "validated": true,
   "body": "The expense ratio of HDFC Mid Cap Fund Direct Growth is 0.59% (Exclusive of GST & statutory charges).",
   "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-  "last_updated": "2026-12-10",
+  "last_updated": "2026-12-12",
   "formatted_text": "…optional display string with Source + footer…"
 }
 ```
@@ -151,7 +151,7 @@ PII / advisory / performance / out-of-scope remain **200** with policy answers (
 
 ### Exit criteria
 
-- `POST /api/ask` returns Groww citation for a Mid Cap expense-ratio question.
+- `POST /api/ask` returns Groww citation for a Mid Cap expense-ratio question with the **hydrated** TER (`0.59% (Exclusive of GST & statutory charges)` — not bare SSR `0.73%`).
 - Advisory returns AMFI education URL; no advice wording.
 - Empty KB → `503` with operator-safe message.
 - Unit tests pass without network / paid LLM.
@@ -325,7 +325,7 @@ Configure:
 ### Exit criteria
 
 - Production Vercel site loads disclaimer + examples.  
-- Ask returns Mid Cap expense ratio with Groww source.  
+- Ask returns Mid Cap expense ratio with Groww source **and** GST-qualified visitor TER (`0.59%…`, not SSR `0.73%`).  
 - Browser network tab shows calls only to Railway `/api/ask` (no Groq from the browser).
 
 ---
@@ -339,7 +339,7 @@ Configure:
 | Timeouts | Frontend fetch timeout (~30–60s) for cold start + embed |
 | Logging | Log intent + scheme_id + latency; **never** log PII-matched raw questions |
 | CI | GitHub Actions: `unittest` + optional `curl` smoke against Railway staging |
-| Corpus refresh | Existing [`.github/workflows/refresh-corpus.yml`](../.github/workflows/refresh-corpus.yml) updates structured JSON → redeploy Railway (and rebuild Chroma) |
+| Corpus refresh | [`.github/workflows/refresh-corpus.yml`](../.github/workflows/refresh-corpus.yml): always `python -m src.ingestion.fetch --browser`; fail closed on expense hydration miss (no SSR total TER commits); then parse → extract → chunk → embed; commit structured/processed → redeploy Railway (rebuild Chroma) |
 | Custom domains | Optional later: `api.…` → Railway, app → Vercel |
 
 ---
@@ -354,6 +354,7 @@ Configure:
 | Citations | Still only allowlisted hosts from `config.yaml` |
 | Ingestion | Not exposed as a public HTTP endpoint |
 | AMC / Groww fetch | Not part of the serving path |
+| Expense TER accuracy | Serving path reads committed snapshot only; snapshot must be Playwright-hydrated (GST clause). Never treat bare SSR total TER as production ground truth |
 
 ---
 
@@ -387,12 +388,13 @@ streamlit run src/ui/app.py
 - [ ] `CORS_ORIGINS` includes production Vercel URL  
 - [ ] Vercel `NEXT_PUBLIC_API_BASE_URL` points at Railway  
 - [ ] Smoke: factual · advisory · performance · empty question · KB-down  
+- [ ] Smoke Mid Cap expense: body has `0.59%` + `Exclusive of GST` (not bare `0.73%`)  
 - [ ] Confirm `.env` not in image/logs; GitHub secrets only where needed  
 
 ### After cutover
 
 - [ ] Cold-start Ask succeeds within UI timeout  
-- [ ] Corpus refresh workflow → Railway redeploy path documented  
+- [ ] Corpus refresh workflow uses `fetch --browser`, fails closed on hydration miss → Railway redeploy path documented  
 - [ ] README updated with production URLs and “run API + frontend” instructions  
 
 ---
